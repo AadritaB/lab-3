@@ -9,8 +9,18 @@ def bubble_sort(arr, sorting_order):
     # Copy input list to results list
     arr_result = arr.copy()
 
+    for item in arr_result:
+        if type(item) != int:
+            return 2
+
     # Get number of elements in the list
     n = len(arr_result)
+
+    if n == 0:
+        return 0
+    
+    if n>= 10:
+        return 1
 
     if n < 10:
         # Traverse through all array elements
@@ -40,7 +50,7 @@ def bubble_sort(arr, sorting_order):
 
 def main():
     # Driver code to test above
-    arr = [64, 34, 25, 12, 22, 11, 90]
+    arr = []
 
     # Sort in ascending order
     result = bubble_sort(arr, SORT_ASCENDING)
